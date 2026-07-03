@@ -3,24 +3,30 @@ export interface PokemonType {
   color: string;
 }
 
-// STUDENT TODO: Create a PokemonMeasurement interface here.
-// It should have two string fields: `metric` and `imperial`.
+
+export interface PokemonMeasurement {
+  metric: string;
+  imperial: string;
+}
 
 export interface Pokemon {
   name: string;
   image: string;
   dexNumber: string;
   types: PokemonType[];
-  // STUDENT TODO: Add `classification: string`
-  // STUDENT TODO: Add `height: PokemonMeasurement`
-  // STUDENT TODO: Add `weight: PokemonMeasurement`
+  classification: string;
+  height: PokemonMeasurement;
+  weight: PokemonMeasurement;
 }
 
 export interface PokemonResponse {
   pokemon: Array<{
     name: string;
     image: string;
+    dexNumber: string;
     types: PokemonType[];
-    // STUDENT TODO: Add `classification`, `height`, and `weight` to match the server response
+    classification: string;
+    height: PokemonMeasurement;
+    weight: PokemonMeasurement;
   }>;
 }

@@ -1,6 +1,5 @@
 import { Image, StyleSheet, Text, View } from "react-native";
 import { Pokemon } from "../types/pokemon";
-
 type PokemonCardProps = {
   pokemon: Pokemon;
   cardWidth: number;
@@ -21,7 +20,7 @@ export default function PokemonCard({ pokemon, cardWidth }: PokemonCardProps) {
         />
       </View>
 
-      <Text style={styles.name} numberOfLines={1} adjustsFontSizeToFit>
+      <Text style={styles.name} numberOfLines={3} adjustsFontSizeToFit>
         {pokemon.name}
       </Text>
 
@@ -35,15 +34,19 @@ export default function PokemonCard({ pokemon, cardWidth }: PokemonCardProps) {
           </View>
         ))}
       </View>
-
-      {/* STUDENT TODO: Add a details section below the type badges.
-          Display:
-          - pokemon.classification
-          - pokemon.height (metric + imperial)
-          - pokemon.weight (metric + imperial)
-
-          Hint: See robs-pokemon-app/src/components/PokemonCard.tsx for reference.
-      */}
+      <View>
+        <Text style={styles.badgeText}>{pokemon.classification}</Text>
+      </View>
+      <View style={styles.statsRow}>
+        <Text style={styles.badgeText}>
+          Height: {pokemon.height.metric} / {pokemon.height.imperial}
+        </Text>
+      </View>
+      <View>
+        <Text style={styles.badgeText}>
+          Weight: {pokemon.weight.metric} / {pokemon.weight.imperial}
+        </Text>
+      </View>
     </View>
   );
 }
@@ -94,6 +97,11 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: "700",
     letterSpacing: 0.5,
+  },
+  statsRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 10,
   },
   // STUDENT TODO: Add styles for the classification/height/weight details section
   // Suggested style names: detailsCard, detailLabel, detailValue, detailSubvalue, statsRow, statBlock
